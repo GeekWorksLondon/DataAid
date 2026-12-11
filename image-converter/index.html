@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DataAid image converter</title>
+<main>
+  <h1>DataAid image converter</h1>
+  <p>For non-clinical evaluation only. Convert supported DICOM and BMP images on this device.</p>
+  <label for="source">Image file</label>
+  <input id="source" type="file" accept=".dcm,.dicom,.bmp,application/dicom,image/bmp">
+  <button id="dicom" type="button">Try generated DICOM</button>
+  <button id="bmp" type="button">Try generated BMP</button>
+  <button id="clear" type="button">Clear</button>
+  <p id="status" role="status"></p>
+  <div id="frames" hidden>
+    <button id="previous" type="button">Previous frame</button>
+    <button id="next" type="button">Next frame</button>
+  </div>
+  <div id="exports" aria-label="Export"></div>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>

@@ -2,11 +2,11 @@
 
 DataAid opens supported legacy medical files in a web browser and exports a copy in a format that is easier to read or review. It is an independent GeekWorks London research prototype. **Not for clinical use.** It is not an NHS service or a replacement for the original file or its approved viewer.
 
-## Try the demo
+## Try the hosted demo
 
 Open the [DataAid demonstration](https://nhs.v12x.app/) in a current browser. Use a built-in example or a fixture you generated yourself. For evaluation, use **synthetic data only**. Keep the original file and check any converted output against a trusted reference. Do not upload or attach patient records to GitHub, bug reports or emails.
 
-## What the current demo supports
+## What the hosted demo supports
 
 | Input | Output and limits |
 | --- | --- |
@@ -27,10 +27,18 @@ Unsupported inputs and rendering differences are useful test findings. Please in
 
 DataAid is designed to process selected files in the browser and save exports to your device. A separate worker-level test converted synthetic files with network access blocked. Reviewers should repeat the test on the exact build they are evaluating. The host can still receive ordinary requests to load the website; local processing does not mean the host has no access logs. Downloads can contain information from the original file.
 
-## Release status and licensing
+## Open-source image converter
 
-This is the staging repository. The full source release and its dependency notices are being checked. Do not assume that a review snapshot and the hosted demo are byte-for-byte identical. A published release should identify its commit and explain how to compare it with the hosted build.
+This repository contains the [DataAid image converter](image-converter/), a browser-only reference implementation for supported **uncompressed DICOM Part 10** and **24-bit BMP** files. It is narrower than the hosted demo. The hosted SCP-ECG/RST, TIFF, compressed DICOM and study-import features are **not** included in this release. Do not use this repository to attest to every component of the hosted build.
 
-The proposed licence is **Apache License 2.0** for project code we can license, allowing worldwide use, modification and redistribution, including commercially, without a licence fee. Third-party material remains under its own terms. The choice is not yet in effect here: no licence has been applied to the source or bundled materials.
+Run it locally from the `image-converter` directory:
 
-The intention is to let anyone inspect and reuse the code. That does not imply clinical validation, NHS endorsement or permission to use anyone else's files, datasets, branding or trademarks.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8000/`, then try a generated example or a synthetic fixture. Run `node --test test.mjs` in the same directory to reproduce the automated checks. See the [test notes](image-converter/TESTS.md), [source provenance](image-converter/PROVENANCE.md) and [security reporting guidance](image-converter/SECURITY.md).
+
+## Licence
+
+The open-source image converter is available under the [Apache License, Version 2.0](LICENSE). You may use, modify and redistribute this code worldwide, including commercially, subject to the licence terms. The licence does not cover the separate hosted build, third-party datasets or any branding, and does not imply clinical validation or NHS endorsement.
